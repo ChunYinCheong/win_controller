@@ -1,0 +1,4 @@
+{
+    "lldb.showDisassembly": "never",
+    "rust-analyzer.check.command": "clippy"
+}
