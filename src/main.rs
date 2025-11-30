@@ -37,26 +37,43 @@ impl App {
         target.wait_ready().unwrap();
 
         let buttons_map = HashMap::from([
-            // (winit::keyboard::KeyCode::KeyU, vigem_client::XButtons::),
+            // ABXY
             (winit::keyboard::KeyCode::KeyI, vigem_client::XButtons::X),
             (winit::keyboard::KeyCode::KeyO, vigem_client::XButtons::Y),
-            // (winit::keyboard::KeyCode::KeyP, vigem_client::XButtons::),
-            (winit::keyboard::KeyCode::KeyJ, vigem_client::XButtons::LB),
             (winit::keyboard::KeyCode::KeyK, vigem_client::XButtons::A),
             (winit::keyboard::KeyCode::KeyL, vigem_client::XButtons::B),
+            // LR BUTTON
+            (winit::keyboard::KeyCode::KeyJ, vigem_client::XButtons::LB),
             (
                 winit::keyboard::KeyCode::Semicolon,
                 vigem_client::XButtons::RB,
             ),
-            //
+            // LR BUTTON
+            (winit::keyboard::KeyCode::KeyF, vigem_client::XButtons::LB),
+            (winit::keyboard::KeyCode::KeyH, vigem_client::XButtons::RB),
+            // THUMB BUTTON
             (
-                winit::keyboard::KeyCode::KeyH,
+                winit::keyboard::KeyCode::KeyY,
                 vigem_client::XButtons::LTHUMB,
             ),
             (
-                winit::keyboard::KeyCode::Quote,
+                winit::keyboard::KeyCode::BracketLeft,
                 vigem_client::XButtons::RTHUMB,
             ),
+            // THUMB BUTTON
+            // (
+            //     winit::keyboard::KeyCode::KeyZ,
+            //     vigem_client::XButtons::LTHUMB,
+            // ),
+            // (
+            //     winit::keyboard::KeyCode::KeyX,
+            //     vigem_client::XButtons::RTHUMB,
+            // ),
+            // ABXY 2
+            // (winit::keyboard::KeyCode::KeyM, vigem_client::XButtons::X),
+            // (winit::keyboard::KeyCode::KeyO, vigem_client::XButtons::Y),
+            // (winit::keyboard::KeyCode::KeyZ, vigem_client::XButtons::A),
+            // (winit::keyboard::KeyCode::KeyX, vigem_client::XButtons::B),
             // Dpad
             (
                 winit::keyboard::KeyCode::ArrowUp,
@@ -74,7 +91,7 @@ impl App {
                 winit::keyboard::KeyCode::ArrowRight,
                 vigem_client::XButtons::RIGHT,
             ),
-            //
+            // START / BACK
             (
                 winit::keyboard::KeyCode::Enter,
                 vigem_client::XButtons::START,
@@ -91,14 +108,20 @@ impl App {
             (winit::keyboard::KeyCode::KeyW, (AxisInput::ThumbLeftY, 1)),
             (winit::keyboard::KeyCode::KeyS, (AxisInput::ThumbLeftY, -1)),
             // Right Thumb
-            (winit::keyboard::KeyCode::KeyC, (AxisInput::ThumbRightX, -1)),
-            (winit::keyboard::KeyCode::KeyB, (AxisInput::ThumbRightX, 1)),
-            (winit::keyboard::KeyCode::KeyF, (AxisInput::ThumbRightY, 1)),
-            (winit::keyboard::KeyCode::KeyV, (AxisInput::ThumbRightY, -1)),
+            (winit::keyboard::KeyCode::KeyV, (AxisInput::ThumbRightX, -1)),
+            (winit::keyboard::KeyCode::KeyN, (AxisInput::ThumbRightX, 1)),
+            (winit::keyboard::KeyCode::KeyG, (AxisInput::ThumbRightY, 1)),
+            (winit::keyboard::KeyCode::KeyB, (AxisInput::ThumbRightY, -1)),
             // Trigger
             (winit::keyboard::KeyCode::KeyU, (AxisInput::LeftTrigger, -1)),
             (
                 winit::keyboard::KeyCode::KeyP,
+                (AxisInput::RightTrigger, -1),
+            ),
+            // Trigger
+            (winit::keyboard::KeyCode::KeyQ, (AxisInput::LeftTrigger, -1)),
+            (
+                winit::keyboard::KeyCode::KeyE,
                 (AxisInput::RightTrigger, -1),
             ),
         ]);
